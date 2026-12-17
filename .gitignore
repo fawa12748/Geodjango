@@ -1,0 +1,8 @@
+#Byte-compliled /
+__pycache__/
+*.py[cod]
+*$py.class
+
+#Environnement
+.venv/
+.env
