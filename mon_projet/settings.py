@@ -14,6 +14,12 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import environ
 from pathlib import Path
 import os
+
+
+
+
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+BASE_DIR = Path(__file__).resolve().parent.parent
 env=environ.Env()
 env = environ.Env(DEBUG=(bool,False))
 environ.Env.read_env(BASE_DIR/'.env')
@@ -23,12 +29,6 @@ GEOS_LIBRARY_PATH = r'C:/OSGeo4W/bin/geos_c.dll'
 #environnement variable pour le chemmin de la librairie GDAL 
 os.environ['GDAL_DATA'] = r'C:/OSGeo4W/apps/share/gdal'
 os.environ['PROJ_LIB'] = r'C:/OSGeo4W/share/proj'
-
-
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -95,7 +95,7 @@ DATABASES = {
     'default': {
         #'ENGINE': 'django.db.backends.postgresql',
         'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        'NAME': env('DB_NAME')',
+        'NAME': env('DB_NAME'),
         'USER': env('DB_USER'),
         'PASSWORD': env('DB_PASSWORD'),
         'HOST': env('DB_HOST'),
