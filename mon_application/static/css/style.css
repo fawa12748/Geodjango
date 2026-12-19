@@ -1,99 +1,148 @@
-      body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: #F4F7FA;
-            color: #263746;
-            margin: 0;
-            padding: 40px 20px;
-        }
-
-        /* CONTENEUR PRINCIPAL */
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: white;
-            padding: 35px;
-            border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
-        }
-
-        /* TITRE */
-        h1 {
-            color: #123B52;
-            font-size: 27px;
-            margin-bottom: 25px;
-            border-bottom: 3px solid #087F8C;
-            padding-bottom: 15px;
-        }
-
-        /* LISTE */
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        /* ELEMENTS */
-        li {
-            background: #F8FAFC;
-            border: 1px solid #E5EAF0;
-            border-left: 4px solid #087F8C;
-            padding: 16px 20px;
-            margin-bottom: 12px;
-            border-radius: 7px;
-            font-size: 15px;
-            transition: all 0.25s ease;
-        }
-        /* IMAGE */
-        .image {
-            max-width: 100%;
-            height: auto;
-            margin-bottom: 20px;
-        }
-        /* NAV */
-        .navbar {background: #123B52;
-            padding: 15px 20px;
-        }
-        .navbar ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-        }
-        .navbar li {
-            margin-right: 20px;
-        }
-        .navbar a {
-            color: rgba(33, 32, 32);
-            text-decoration: none;
-            font-weight: bold;
-        }
-        
-        /* LOGO */
-        .logo {
-          width: 150px;
-          height: auto;
-          display: block;
-          margin: 20px 0;
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #F4F7FA;
+    color: #263746;
+    margin: 0;
+    padding: 0 0 40px;
 }
-        /* SURVOL */
-        li:hover {
-            background: #EAF5F5;
-            border-left-color: #123B52;
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
 
-        /* RESPONSIVE */
-        @media (max-width: 600px) {
-            body {
-                padding: 15px;
-            }
+/* NAV */
+.navbar {
+    background: #123B52;
+    padding: 14px 24px;
+    margin-bottom: 28px;
+}
+.navbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.navbar li {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    transform: none;
+}
+.navbar li:hover {
+    background: none;
+    transform: none;
+    box-shadow: none;
+}
+.navbar a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+.navbar a:hover {
+    color: #8CE0E8;
+}
 
-            .container {
-                padding: 20px;
-            }
+/* CONTENEUR PRINCIPAL */
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
 
-            h1 {
-                font-size: 22px;
-            }
-        }
+/* TITRE */
+h1 {
+    color: #123B52;
+    font-size: 27px;
+    margin: 0 0 24px;
+    border-bottom: 3px solid #087F8C;
+    padding-bottom: 14px;
+}
+
+/* LISTE */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ELEMENTS (hors navbar) */
+.container li {
+    background: #F8FAFC;
+    border: 1px solid #E5EAF0;
+    border-left: 4px solid #087F8C;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: 7px;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+.container li:hover {
+    background: #EAF5F5;
+    border-left-color: #123B52;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* IMAGE & LOGO */
+.image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+.logo {
+    width: 150px;
+    height: auto;
+    display: block;
+    margin: 20px 0;
+}
+
+/* CARTE LEAFLET */
+.leaflet-container {
+    width: 100%;
+    height: 76vh;
+    min-height: 520px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.info.legend {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+.info.legend h4 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.leaflet-control-layers {
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        border-radius: 0;
+    }
+    h1 {
+        font-size: 22px;
+    }
+    .leaflet-container {
+        height: 65vh;
+        min-height: 420px;
+    }
+}

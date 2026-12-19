@@ -1,13 +1,61 @@
 {% extends 'base.html' %}
+{% load static leaflet_tags %}
 
-{% block title %}
-Carte
-{% endblock %}
+{% block title %}{% endblock %}
 
 {% block content %}
+{% leaflet_css %}
+{% leaflet_js %}
 
-<div class="container">
-<h1>Carte</h1>
+<style>
+    .carte-container {
+        max-width: 1120px;
+    }
+
+    .leaflet-container {
+        height: 75vh;
+        min-height: 580px;
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+        border: 1px solid #dbe3ec;
+    }
+
+    .info.legend {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(6px);
+        padding: 10px 14px;
+        border-radius: 10px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        line-height: 1.5;
+        margin-bottom: 28px;
+    }
+
+    .info.legend h4 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #123B52;
+    }
+
+    .leaflet-control-layers {
+        border-radius: 10px !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+
+    @media (max-width: 600px) {
+        .leaflet-container {
+            height: 62vh;
+            min-height: 400px;
+        }
+    }
+</style>
+
+<div class="container carte-container">
+    <h1>Carte</h1>
+    {% leaflet_map "carte" %}
 </div>
-
+<script src="{% static 'js/map.js' %}"></script>
 {% endblock %}

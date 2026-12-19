@@ -1,6 +1,9 @@
 {% load static %}
 {# Load the tag library #}
 {% load django_bootstrap5 %}
+{% load leaflet_tags %}
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +14,8 @@
     {% bootstrap_css %}
     {% bootstrap_javascript %}
     {% block title %}My App Santé Thiès  {% endblock %}
+    {% leaflet_js %}
+    {% leaflet_css %}
      
 </head>
 <body>
