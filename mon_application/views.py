@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from mon_application.models import Etablissement
 from .forms import EtablissementForm
-
+from django.shortcuts import render
 # Create your views here.
 
 def etablissement_list(request):
@@ -42,3 +42,7 @@ def creer_etablissement(request):
         form = EtablissementModelForm()
 
     return render(request, 'creer_etablissement.html', {'form': form})
+
+
+def carte(request):
+    return render(request, 'carte.html')
